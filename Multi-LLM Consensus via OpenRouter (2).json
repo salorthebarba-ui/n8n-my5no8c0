@@ -1,0 +1,457 @@
+{
+  "name": "Multi-LLM Consensus via OpenRouter",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "multi-llm-consensus",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e9754261-57b2-414c-beea-0d73646d5a29",
+      "name": "Receive Prompt",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        480
+      ],
+      "webhookId": "3029ad2b-4ea6-4763-88eb-51aa1f3632b6",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "n8MU8Ot7WeCq8LiW",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ models: [\"google/gemini-3.8-flash\", \"google/gemini-3.5-flash-lite\"], max_tokens: 1500, messages: [ { role: \"system\", content: \"Answer the user prompt as accurately as possible. Additional context: \" + (typeof $json.body.context === \"string\" ? $json.body.context : JSON.stringify($json.body.context ?? \"none\")) }, { role: \"user\", content: $json.body.prompt } ] }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "e0a34350-43f2-4a46-892b-41943720a66c",
+      "name": "Google Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.6,
+      "position": [
+        304,
+        -160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 6000,
+      "credentials": {
+        "openRouterApi": {
+          "id": "6f6IK2NMCzJOF419",
+          "name": "OpenRouter account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"nvidia/nemotron-3.5-super-vl:free\", max_tokens: 1500, messages: [ { role: \"system\", content: \"Answer the user prompt as accurately as possible. Additional context: \" + (typeof $json.body.context === \"string\" ? $json.body.context : JSON.stringify($json.body.context ?? \"none\")) }, { role: \"user\", content: $json.body.prompt } ] }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "2e1cb25b-dbf8-4e6b-b150-8af2e20faaff",
+      "name": "NVIDIA Nemotron Super VL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.6,
+      "position": [
+        288,
+        -32
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 6000,
+      "credentials": {
+        "openRouterApi": {
+          "id": "6f6IK2NMCzJOF419",
+          "name": "OpenRouter account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"prime-intellect/intellect-4:free\", max_tokens: 1500, messages: [ { role: \"system\", content: \"Answer the user prompt as accurately as possible. Additional context: \" + (typeof $json.body.context === \"string\" ? $json.body.context : JSON.stringify($json.body.context ?? \"none\")) }, { role: \"user\", content: $json.body.prompt } ] }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "646dbd7f-2acb-46f1-a7df-1943e3ac7994",
+      "name": "Prime Intellect Intellect-4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.6,
+      "position": [
+        224,
+        384
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 6000,
+      "credentials": {
+        "openRouterApi": {
+          "id": "6f6IK2NMCzJOF419",
+          "name": "OpenRouter account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"recursive/flint-v1.1:free\", max_tokens: 1500, messages: [ { role: \"system\", content: \"Answer the user prompt as accurately as possible. Additional context: \" + (typeof $json.body.context === \"string\" ? $json.body.context : JSON.stringify($json.body.context ?? \"none\")) }, { role: \"user\", content: $json.body.prompt } ] }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "83549e13-09c3-4723-86e5-27acbb3a6b9c",
+      "name": "Recursive Flint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.6,
+      "position": [
+        224,
+        576
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 6000,
+      "credentials": {
+        "openRouterApi": {
+          "id": "6f6IK2NMCzJOF419",
+          "name": "OpenRouter account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"nvidia/nemotron-3.5-lightning:free\", max_tokens: 1500, messages: [ { role: \"system\", content: \"Answer the user prompt as accurately as possible. Additional context: \" + (typeof $json.body.context === \"string\" ? $json.body.context : JSON.stringify($json.body.context ?? \"none\")) }, { role: \"user\", content: $json.body.prompt } ] }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "6e3b464b-de0d-480c-90d2-163db989bee3",
+      "name": "NVIDIA Nemotron Lightning",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.6,
+      "position": [
+        704,
+        992
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 6000,
+      "credentials": {
+        "openRouterApi": {
+          "id": "6f6IK2NMCzJOF419",
+          "name": "OpenRouter account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"particle-ai/particle-1:free\", max_tokens: 1500, messages: [ { role: \"system\", content: \"Answer the user prompt as accurately as possible. Additional context: \" + (typeof $json.body.context === \"string\" ? $json.body.context : JSON.stringify($json.body.context ?? \"none\")) }, { role: \"user\", content: $json.body.prompt } ] }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "73ee5f32-9f94-4f17-a713-d7909568cc69",
+      "name": "Particle 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.6,
+      "position": [
+        224,
+        960
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 6000,
+      "credentials": {
+        "openRouterApi": {
+          "id": "6f6IK2NMCzJOF419",
+          "name": "OpenRouter account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "numberInputs": 6
+      },
+      "id": "0c287ab7-5b03-4426-8e7b-f3f53632af56",
+      "name": "Wait For All 6",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        880,
+        -1296
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "6473f5e3-e3f6-4538-a0ab-636af60df2db",
+      "name": "Combine Responses",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        -1232
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ models: [\"google/gemini-3.8-flash\", \"google/gemini-3.5-flash-lite\", \"nvidia/nemotron-3.5-super-vl:free\"], max_tokens: 1500, messages: [ { role: \"system\", content: \"You are a synthesizer. You receive answers from several AI models to the same prompt. Compare them, identify agreements and conflicts, resolve conflicts by reasoning about which claims are best supported (note unresolved uncertainty), ignore failed responses, and write ONE final master answer to the original prompt.\" }, { role: \"user\", content: \"ORIGINAL PROMPT:\\n\" + $(\"Receive Prompt\").item.json.body.prompt + \"\\n\\nCONTEXT:\\n\" + JSON.stringify($(\"Receive Prompt\").item.json.body.context ?? \"none\") + \"\\n\\nMODEL RESPONSES:\\n\\n\" + $json.data.map(r => \"### \" + (r.model || \"unknown model\") + \"\\n\" + (r.choices?.[0]?.message?.content ?? (\"ERROR: \" + JSON.stringify(r.error)))).join(\"\\n\\n\") } ] }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "b7ea4c1a-e3c5-4eee-b78c-10f7525ff471",
+      "name": "Synthesizer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.6,
+      "position": [
+        1328,
+        -1232
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 8000,
+      "credentials": {
+        "openRouterApi": {
+          "id": "6f6IK2NMCzJOF419",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { master_answer: $json.choices[0].message.content, synthesizer_model: $json.model, individual_responses: $(\"Combine Responses\").item.json.data.map(r => ({ model: r.model, answer: r.choices?.[0]?.message?.content ?? null, error: r.error ?? null })) } }}",
+        "options": {}
+      },
+      "id": "c9fcddd3-1850-4fa9-a9e1-83ecd3614889",
+      "name": "Respond With Master Answer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1552,
+        -1232
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Receive Prompt": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "NVIDIA Nemotron Super VL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prime Intellect Intellect-4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Recursive Flint",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "NVIDIA Nemotron Lightning",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Particle 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini": {
+      "main": [
+        [
+          {
+            "node": "Wait For All 6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NVIDIA Nemotron Super VL": {
+      "main": [
+        [
+          {
+            "node": "Wait For All 6",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Prime Intellect Intellect-4": {
+      "main": [
+        [
+          {
+            "node": "Wait For All 6",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Recursive Flint": {
+      "main": [
+        [
+          {
+            "node": "Wait For All 6",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "NVIDIA Nemotron Lightning": {
+      "main": [
+        [
+          {
+            "node": "Wait For All 6",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Particle 1": {
+      "main": [
+        [
+          {
+            "node": "Wait For All 6",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Wait For All 6": {
+      "main": [
+        [
+          {
+            "node": "Combine Responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Responses": {
+      "main": [
+        [
+          {
+            "node": "Synthesizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthesizer": {
+      "main": [
+        [
+          {
+            "node": "Respond With Master Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "255eb1d5-a5d0-41b6-955f-843c10120c83",
+  "meta": {
+    "instanceId": "c0b8af60ec8cdb101d9fd7cda004d30798aae11833e7745b775f9387f28d05e1"
+  },
+  "nodeGroups": [
+    {
+      "id": "d8f9a1df-c93f-4f35-9259-d1dc9adce50f",
+      "name": "Produce master answer",
+      "nodeIds": [
+        "0c287ab7-5b03-4426-8e7b-f3f53632af56",
+        "6473f5e3-e3f6-4538-a0ab-636af60df2db",
+        "b7ea4c1a-e3c5-4eee-b78c-10f7525ff471",
+        "c9fcddd3-1850-4fa9-a9e1-83ecd3614889"
+      ],
+      "description": "Waits for all six replies, has one model compare and reconcile them, and returns the final answer to the caller"
+    }
+  ],
+  "id": "ZlwyfzlOGAUV7yXs",
+  "tags": []
+}
